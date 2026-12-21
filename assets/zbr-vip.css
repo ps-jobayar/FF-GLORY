@@ -1,0 +1,16 @@
+body{background:radial-gradient(600px 420px at 0 0,rgba(124,58,237,.35),transparent),radial-gradient(560px 460px at 100% 55%,rgba(219,39,119,.22),transparent),radial-gradient(500px 400px at 0 100%,rgba(8,145,178,.22),transparent),#0b0820!important;background-attachment:fixed!important}
+.card,.zx-bal,.zx-stats>div,.zx-grid>button,.panel,.stat,.stat-box,.login-card{background:linear-gradient(150deg,#1d1745,#131030)!important;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08)!important;transition:transform .2s!important}
+.zx-bal{position:relative;overflow:hidden;border:2px solid transparent!important;background:linear-gradient(#1b1442,#1b1442) padding-box,conic-gradient(from var(--a),#fbbf24,#db2777,#7c3aed,#22d3ee,#fbbf24) border-box!important;animation:ring 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ring{to{--a:360deg}}
+body .zx-bal strong{color:#fbbf24!important;text-shadow:0 0 24px rgba(251,191,36,.5)}
+.zx-grid>button:nth-child(3n+1) span{background:linear-gradient(135deg,#7c3aed,#db2777)!important;color:#fff!important}
+.zx-grid>button:nth-child(3n+2) span{background:linear-gradient(135deg,#0891b2,#2563eb)!important;color:#fff!important}
+.zx-grid>button:nth-child(3n) span{background:linear-gradient(135deg,#f59e0b,#4f46e5)!important;color:#fff!important}
+.zx-grid span{box-shadow:0 8px 18px rgba(0,0,0,.4);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.zx-sheet>div,.zbr-box{background:#171233!important;color:#f5f3ff}
+body .nav .zx-mid{background:linear-gradient(135deg,#f59e0b,#db2777)!important;border-color:#171233!important;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(219,39,119,.6)}100%{box-shadow:0 0 0 16px transparent}}
+.zv{opacity:0;translate:0 26px}.zv.on{opacity:1;translate:0;transition:opacity .5s,translate .5s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.zv{opacity:1;translate:0}}
