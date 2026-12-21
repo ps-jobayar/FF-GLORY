@@ -2768,9 +2768,8 @@ async def api_start_guild(request):
         return aiohttp.web.json_response({"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."})
     users = load_users()
     u = users.get(s["username"])
-    if not u or u.get("credits", 0) < count:
-        return aiohttp.web.json_response({"ok": False, "error": f"Insufficient credits (Need {count}, Have {u.get('credits', 0)})"})
-    u["credits"] -= count
+    if not u:
+        return aiohttp.web.json_response({"ok": False, "error": "Account not found"})
     u.setdefault("guilds", []).append({
         "guild_id": guild_id,
         "clan_id": guild_id,
@@ -2780,7 +2779,7 @@ async def api_start_guild(request):
     })
     save_users(users)
     asyncio.create_task(create_four_accounts(region, guild_id, count, "ZBR", owner_username=s["username"]))
-    return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
+    return aiohttp.web.json_response({"ok": True})
 
 
 async def api_teams(request):
