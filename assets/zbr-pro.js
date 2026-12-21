@@ -64,7 +64,7 @@ const acts={
     try{await navigator.clipboard.writeText('ZBR GLORY\n'+t);say('Report copied','success')}
     catch{sheet('Report',`<textarea rows="6">${esc(t)}</textarea>`)}
   },
-  help:()=>sheet('How it works',`<ol><li>Redeem a coupon to add credits.</li><li>Find your guild and confirm the ID.</li><li>Choose the bot count and tap Launch (1 bot = 1 credit).</li></ol>`),
+  help:()=>sheet('How it works',`<ol><li>Find your guild and confirm the ID.</li><li>Choose the bot count and tap Launch.</li></ol>`),
   support:()=>sheet('Support',`<a class="zx-main" href="${TG}" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @JOBAYAR_AHMED</a><button type="button" data-a="help">${ic('circle-question')} Help</button><button type="button" data-a="refresh">${ic('rotate')} Refresh</button>`),
   refresh(){$('.zx-sheet')?.remove();manualRefresh();stats()},
   coupon:()=>$('.nav-btn[data-tab="coupons"]').click()
@@ -74,7 +74,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a)
 const home=$('#g-clan').closest('.tab-page')||$('.shell');
 const hero=document.createElement('section');hero.className='zx-hero';
 const tile=(a,i,t)=>`<button type="button" data-a="${a}"><span>${ic(i)}</span>${t}</button>`;
-hero.innerHTML=`<div class="zx-bal"><p>Hi, <b id="zx-name">…</b></p><small>Available credits</small><strong id="zx-cr">—</strong><div><button type="button" class="zx-main" data-a="launch">${ic('bolt')} New guild</button><button type="button" data-a="coupon">${ic('plus')} Add credits</button></div></div>
+hero.innerHTML=`<div class="zx-bal"><p>Hi, <b id="zx-name">…</b></p><small>Welcome to your command center</small><strong id="zx-cr" hidden></strong><div><button type="button" class="zx-main" data-a="launch">${ic('bolt')} New guild</button></div></div>
 <div class="zx-stats">${['Guild','Bot','Weekly glory','Total gained'].map((t,i)=>`<div><b id="zx-s${i}">—</b><small>${t}</small></div>`).join('')}</div>
 <div class="zx-grid">${tile('lookup','magnifying-glass','Find guild')+tile('saved','star','Saved')+tile('csv','file-csv','History CSV')+tile('copy','copy','Copy report')+tile('help','circle-question','Help')+tile('support','headset','Support')}</div>`;
 home.prepend(hero);
@@ -82,7 +82,7 @@ home.prepend(hero);
 async function stats(){
   try{
     const[m,t]=await Promise.all([get('/api/auth/me'),get('/api/teams')]);
-    if(m.ok){$('#zx-name').textContent=m.username;$('#zx-cr').textContent=m.credits}
+    if(m.ok){$('#zx-name').textContent=m.username;}
     if(!t.ok)return;
     teams=t.teams||[];
     dispatchEvent(new CustomEvent('zbr:teams',{detail:teams}));
@@ -100,7 +100,7 @@ document.addEventListener('click',e=>{
   if(!b||ok||b.disabled||b.classList.contains('insufficient'))return;
   const id=$('#g-clan').value.trim();if(!id)return;
   e.stopPropagation();e.preventDefault();
-  const n=$('#g-count').value,d=sheet('Confirm launch',`<p>Guild ID: <b>${esc(id)}</b><br>Region: <b>${esc($('#g-region').value)}</b><br>Bot: <b>${esc(n)}</b> · Cost <b>${esc(n)} credit</b></p><button type="button" class="zx-main" id="zx-ok">${ic('bolt')} Launch now</button><button type="button" data-x>Cancel</button>`);
+  const n=$('#g-count').value,d=sheet('Confirm launch',`<p>Guild ID: <b>${esc(id)}</b><br>Region: <b>${esc($('#g-region').value)}</b><br>Bot: <b>${esc(n)}</b></p><button type="button" class="zx-main" id="zx-ok">${ic('bolt')} Launch now</button><button type="button" data-x>Cancel</button>`);
   $('#zx-ok',d).onclick=()=>{d.remove();ok=true;b.click();ok=false};
 },true);
 

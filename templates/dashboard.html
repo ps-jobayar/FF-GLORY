@@ -692,6 +692,8 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
 <link rel="stylesheet" href="/assets/zbr-pro.css?v=31">
 <link rel="stylesheet" href="/assets/zbr-new.css?v=31">
 <link rel="stylesheet" href="/assets/zbr-meter.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/zbr-royal.css?v=3">
 </head>
 <body>
 
@@ -703,7 +705,7 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
     <div class="tb-right">
-        <div class="tb-pill"><i class="fa-solid fa-coins"></i><span id="credits-value">0</span> credits</div>
+        <span id="credits-value" hidden></span>
         <button class="tb-avatar" id="tb-avatar" onclick="toggleAvatarMenu()">U</button>
     </div>
 </div>
@@ -718,16 +720,7 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
 
     <!-- HOME -->
     <div class="tab-page active" id="page-home">
-        <div class="buy-banner" onclick="openBuyCredits()">
-            <div class="bb-left">
-                <div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div>
-                <div>
-                    <div class="bb-title">Buy Credits</div>
-                    <div class="bb-sub"><span><b>Basic</b> $1.00</span><span><b>Premium</b> $20.00</span></div>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-down bb-arrow"></i>
-        </div>
+        
 
         <div class="nl">
 <div class="nl-top"><div class="nl-cube"><div><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div><h2>Deploy a squad</h2><p>Three quick steps to start earning glory</p></div></div>
@@ -749,9 +742,9 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
                         <option value="3">3 Bots</option>
                         <option value="4" selected>4 Bots (Full Squad)</option>
                     </select></section>
-<div class="nl-pay"><span>Total cost</span><b id="g-cost">4 credits</b></div>
+<b id="g-cost" hidden></b>
 <button class="launch-btn" id="launch-btn" onclick="launchGroup()">
-                <i class="fa-solid fa-bolt"></i><span id="launch-text">Insufficient Credits</span>
+                <i class="fa-solid fa-bolt"></i><span id="launch-text">Launch Guild</span>
             </button>
 </div>
 
@@ -821,11 +814,7 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
                 <div class="tx-ic in"><i class="fa-solid fa-user"></i></div>
                 <div class="tx-info"><div class="tx-title" id="acc-username">username</div><div class="tx-time">Logged in</div></div>
             </div>
-            <div class="tx-row">
-                <div class="tx-ic out"><i class="fa-solid fa-coins"></i></div>
-                <div class="tx-info"><div class="tx-title">Credits Balance</div><div class="tx-time">1 credit = 1 bot</div></div>
-                <div class="tx-amt out" id="acc-credits">0</div>
-            </div>
+            <span id="acc-credits" hidden></span>
         </div>
 
         <div class="card">
@@ -848,7 +837,6 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
 <!-- Bottom nav — no Transfer -->
 <nav class="nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i>Home</button>
-    <button class="nav-btn" data-tab="coupons" onclick="switchTab('coupons',this)"><i class="fa-solid fa-ticket"></i>Coupons</button>
     <button class="nav-btn" data-tab="meter" onclick="switchTab('meter',this)"><i class="fa-solid fa-chart-line"></i>Meter</button>
     <button class="nav-btn" data-tab="history" onclick="switchTab('history',this)"><i class="fa-solid fa-clock-rotate-left"></i>History</button>
     <button class="nav-btn" data-tab="account" onclick="switchTab('account',this)"><i class="fa-solid fa-user-gear"></i>Account</button>
@@ -918,7 +906,7 @@ button.dtl-btn.accent{background:#eef2ff!important;border-color:#a5b4fc!importan
         <div class="lm-info">
             <div class="lm-row"><span class="k">Account region</span><span class="v" id="lm-region">BD</span></div>
             <div class="lm-row"><span class="k">Clan ID</span><span class="v" id="lm-clan">—</span></div>
-            <div class="lm-row"><span class="k">Launch cost</span><span class="v gold" id="lm-cost">4 credits</span></div>
+            <span id="lm-cost" hidden></span>
         </div>
         <div class="lm-steps-box">
             <div class="lm-3steps">
@@ -993,7 +981,7 @@ function updateLaunchButton(){
     const btn = document.getElementById("launch-btn");
     const txt = document.getElementById("launch-text");
     if(btn.dataset.loading === "true") return;
-    if(me.credits >= count){
+    if(true){
         btn.disabled = false;
         btn.classList.remove("insufficient");
         txt.innerText = "Launch Guild";
@@ -2007,7 +1995,7 @@ async function launchGroup(){
     const count = parseInt(document.getElementById("g-count").value, 10);
     const region = document.getElementById("g-region").value;
     if(!clan){ toast("Enter Clan ID", "error"); return; }
-    if(me.credits < count){ toast("Not enough credits", "error"); return; }
+    
 
     const launchButton = document.getElementById("launch-btn");
     launchButton.dataset.loading = "true";
@@ -2046,8 +2034,6 @@ async function launchGroup(){
             return;
         }
         toast("Guild launching...", "success");
-        me.credits = d.credits_left;
-        document.getElementById("credits-value").innerText = d.credits_left;
         await loadMe();
 
         let finished = false;
@@ -2243,8 +2229,9 @@ document.addEventListener("visibilitychange", ()=>{
 loadMe().then(()=>{ loadBots(); checkNotices(); });
 </script>
 <script src="/assets/zbr-ui.js?v=31"></script>
-<script src="/assets/zbr-pro.js?v=31"></script>
+<script src="/assets/zbr-pro.js?v=32"></script>
 <script src="/assets/zbr-new.js?v=31"></script>
-<script src="/assets/zbr-meter.js?v=1"></script>
+<script src="/assets/zbr-meter.js?v=2"></script>
+<script src="/assets/zbr-fx.js?v=1"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ const S={list:[],sel:null,range:'6h',metric:'w',type:'area',data:null,hover:-1,i
 const RANGES={'1h':3600,'6h':21600,'24h':86400,'all':Infinity},BUCKET={'1h':60,'6h':300,'24h':900,'all':3600};
 
 page.innerHTML=`<div class="mt">
-<div class="mt-hero"><div><div class="mt-kicker"><span class="mt-live"></span>GLORY METER</div><h2>Live guild glory tracker</h2><p><span>Free</span><span>Unlimited guilds</span><span>No credits</span></p></div>
+<div class="mt-hero"><div><div class="mt-kicker"><span class="mt-live"></span>GLORY METER</div><h2>Live guild glory tracker</h2><p><span>Free</span><span>Unlimited guilds</span></p></div>
 <form class="mt-add" autocomplete="off"><input name="id" inputmode="numeric" placeholder="Guild ID" maxlength="14" required><select name="rg"><option>BD</option><option>IND</option><option>ID</option><option>ME</option><option>PK</option><option>VN</option><option>TH</option><option>BR</option><option>NA</option></select><button type="submit"><i class="fa-solid fa-plus"></i>Track</button></form></div>
 <div class="mt-watch"></div>
 <section class="mt-panel" hidden>
